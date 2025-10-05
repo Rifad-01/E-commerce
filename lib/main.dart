@@ -1,7 +1,15 @@
+import 'package:e_commerce/firebase_options.dart';
+import 'package:e_commerce/views/home/bottomNavbar.dart';
 import 'package:e_commerce/views/home/home_view.dart';
+import 'package:e_commerce/views/login/welcome_view.dart';
+// import 'package:e_commerce/views/login/signup_view.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(const MyApp());
 }
 
@@ -15,7 +23,8 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: MyHomePage(),
+      // home: WelcomeScreen(),
+      home: Bottomnavbar(),
     );
   }
 }
