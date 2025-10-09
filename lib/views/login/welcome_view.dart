@@ -1,6 +1,7 @@
 import 'package:e_commerce/views/home/bottomNavbar.dart';
 import 'package:e_commerce/views/home/home_view.dart';
 import 'package:e_commerce/views/login/login_view.dart';
+import 'package:e_commerce/views/login/signup_view.dart';
 import 'package:flutter/material.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -18,7 +19,7 @@ class WelcomeScreen extends StatelessWidget {
             children: [
               const Spacer(),
               const Icon(
-                Icons.shopping_cart,
+                Icons.shopping_cart,  
                 size: 100,
                 color: Color(0xFFB01E5D),
               ),
@@ -65,7 +66,7 @@ class WelcomeScreen extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => Bottomnavbar(),));
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => SignupScreen(),));
                   },
                   icon: const Icon(Icons.email, color: Colors.white),
                   label: const Text(

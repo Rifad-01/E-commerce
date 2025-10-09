@@ -1,5 +1,8 @@
+import 'package:e_commerce/controllers/user_provider.dart';
 import 'package:e_commerce/core/constants/app_colors.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -9,11 +12,44 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() async {
+      final userProvider = Provider.of<UserProvider>(context, listen: false);
+      final currentUser = FirebaseAuth.instance.currentUser;
+
+      if (currentUser != null) {
+        await userProvider.fetchUser(currentUser.uid);
+      } else {
+        print("No user is currently logged in.");
+      }
+    });
+  }
+
   bool darkMode = true;
   bool notifications = false;
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<UserProvider>(context);
+
+    if (userProvider.loading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+
+    if (userProvider.errorMessage != null) {
+      return Scaffold(body: Center(child: Text(userProvider.errorMessage!)));
+    }
+
+    if (userProvider.user == null) {
+      return const Scaffold(
+        body: Center(child: Text("User data not available")),
+      );
+    }
+    final user = userProvider.user!;
+
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
@@ -35,26 +71,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Icon(Icons.person, size: 60, color: Colors.red),
             ),
             const SizedBox(height: 14),
-            const Text(
-              'Sophia Chen',
+            Text(
+              user.name,
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
-            const Text(
-              'sophia.chen@email.com',
-              style: TextStyle(color: Colors.green),
-            ),
+            Text(user.email, style: TextStyle(color: Colors.green)),
             const SizedBox(height: 18),
 
             // GENERAL SECTION
             sectionTitle('GENERAL'),
             profileCard([
               profileItem(Icons.home, 'Addresses', 'Home'),
-              profileItem(
-                Icons.payment,
-                'Payments',
-                'Mastercard ending in 1234',
-              ),
+              profileItem(Icons.payment, 'Payments', user.phone),
               profileItem(Icons.receipt_long, 'Order History', ''),
             ]),
 
@@ -134,7 +163,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   ) {
     return ListTile(
       leading: Icon(icon, color: const Color(0xFFFF2E63)),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: AppColors.textLight,
+        ),
+      ),
       trailing: Switch(value: value, onChanged: onChanged),
     );
   }

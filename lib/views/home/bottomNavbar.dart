@@ -1,3 +1,4 @@
+import 'package:e_commerce/controllers/provider_functions.dart';
 import 'package:e_commerce/core/constants/app_colors.dart';
 import 'package:e_commerce/views/cart/cart_view.dart';
 import 'package:e_commerce/views/categories/categories_view.dart';
@@ -5,38 +6,29 @@ import 'package:e_commerce/views/home/home_view.dart';
 import 'package:e_commerce/views/profile/profile_view.dart';
 import 'package:e_commerce/views/wishlist/wishlist_view.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class Bottomnavbar extends StatefulWidget {
+class Bottomnavbar extends StatelessWidget {
   const Bottomnavbar({super.key});
 
   @override
-  State<Bottomnavbar> createState() => _BottomnavbarState();
-}
-
-class _BottomnavbarState extends State<Bottomnavbar> {
-  int myIndex = 0;
-
-  final List pageList = [
-    ShopBody(),
-    CategoriesView(),
-    CartView(),
-    WishlistView(),
-    ProfileScreen(),
-  ];
-
-  @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<BottomNavProvider>(context);
+
+    final List<Widget> pageList = [
+      const ShopBody(),
+      const CategoriesView(),
+      const CartView(),
+      const WishlistView(),
+      const ProfileScreen(),
+    ];
     return Scaffold(
-      body: pageList[myIndex],
+      body: pageList[provider.currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         unselectedItemColor: AppColors.secondary,
         selectedItemColor: AppColors.appPink,
-        onTap: (index) {
-          setState(() {
-            myIndex = index;
-          });
-        },
-        currentIndex: myIndex,
+        onTap: provider.changeIndex,
+        currentIndex: provider.currentIndex,
         type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),

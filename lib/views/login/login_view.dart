@@ -62,18 +62,14 @@ class _LoginViewState extends State<LoginView> {
                           email: emailController.text,
                           password: passwordController.text,
                         );
-                        Future.delayed(const Duration(seconds: 3), () {
+                        Future.delayed(Duration(seconds: 3), () {
                           print('success');
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const 
-                              Bottomnavbar(),
+                              builder: (context) => const Bottomnavbar(),
                             ),
                           );
-                          // Navigator.of(context, rootNavigator: true).push(
-                          //   MaterialPageRoute(builder: (_) => const Feed()),
-                          // );
                         });
                       } on FirebaseAuthException catch (e) {
                         if (e.code == 'INVALID_LOGIN_CREDENTIALS') {
@@ -81,14 +77,6 @@ class _LoginViewState extends State<LoginView> {
                         } else {
                           message = e.code;
                         }
-                        // Fluttertoast.showToast(
-                        //   msg: message,
-                        //   toastLength: Toast.LENGTH_LONG,
-                        //   gravity: ToastGravity.SNACKBAR,
-                        //   backgroundColor: Colors.black54,
-                        //   textColor: Colors.white,
-                        //   fontSize: 14.0,
-                        // );
                       }
                     }
                   },

@@ -1,4 +1,6 @@
 import 'package:e_commerce/core/constants/app_colors.dart';
+import 'package:e_commerce/views/cart/cart_view.dart';
+import 'package:e_commerce/views/wishlist/wishlist_view.dart';
 import 'package:flutter/material.dart';
 
 class ShopBody extends StatelessWidget {
@@ -18,9 +20,14 @@ class ShopBody extends StatelessWidget {
           ),
           actions: [
             IconButton(
-              onPressed: () {},
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => WishlistView(),)),
+              icon: const Icon(Icons.favorite_border),
+            ),
+            IconButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => CartView(),)),
               icon: const Icon(Icons.shopping_cart_outlined),
             ),
+            SizedBox(width: 6,)
           ],
         ),
         body: Padding(
@@ -68,7 +75,7 @@ class SearchBarRow extends StatelessWidget {
                 height: 48,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2B1A1E),
+                  color: AppColors.primaryColor,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -88,6 +95,7 @@ class SearchBarRow extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Container(
+              height: 48,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
                 color: const Color(0xFF2B1A1E),
